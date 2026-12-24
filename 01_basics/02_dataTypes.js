@@ -10,7 +10,7 @@
 let name = "hitesh"
 let age = 18
 let isLoggedIn = false
-let state=ip
+let state = undefined // was an undefined variable reference (`ip`); use a declared value
 
 // number => 2 to power 53
 // bigint

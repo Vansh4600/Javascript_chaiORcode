@@ -13,7 +13,7 @@ class User {
 }
 
 const hitesh = new User("hitesh")
-// console.log(hitesh.createId())
+// console.log(hitesh.createId()) // static methods are called on the class
 
 class Teacher extends User {
     constructor(username, email){
@@ -23,4 +23,4 @@ class Teacher extends User {
 }
 
 const iphone = new Teacher("iphone", "i@phone.com")
-console.log(iphone.createId());
+console.log(User.createId()); // static method: call on the class, not the instance

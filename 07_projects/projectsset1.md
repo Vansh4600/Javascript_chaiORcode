@@ -50,9 +50,9 @@ form.addEventListener('submit', function (e) {
   const weight = parseInt(document.querySelector('#weight').value);
   const results = document.querySelector('#results');
 
-  if (height === '' || height < 0 || isNaN(height)) {
+  if (height === '' || height <= 0 || isNaN(height)) {
     results.innerHTML = `Please give a valid height ${height}`;
-  } else if (weight === '' || weight < 0 || isNaN(weight)) {
+  } else if (weight === '' || weight <= 0 || isNaN(weight)) {
     results.innerHTML = `Please give a valid weight ${weight}`;
   } else {
     const bmi = (weight / ((height * height) / 10000)).toFixed(2);
@@ -96,7 +96,7 @@ const startOver = document.querySelector('.resultParas');
 const p = document.createElement('p');
 
 let prevGuess = [];
-let numGuess = 1;
+let numGuess = 0;
 
 let playGame = true;
 
@@ -118,13 +118,11 @@ function validateGuess(guess) {
     alert('PLease enter a  number less than 100');
   } else {
     prevGuess.push(guess);
-    if (numGuess === 11) {
-      displayGuess(guess);
+    displayGuess(guess);
+    checkGuess(guess);
+    if (playGame && numGuess >= 10) {
       displayMessage(`Game Over. Random number was ${randomNumber}`);
       endGame();
-    } else {
-      displayGuess(guess);
-      checkGuess(guess);
     }
   }
 }
@@ -144,7 +142,7 @@ function displayGuess(guess) {
   userInput.value = '';
   guessSlot.innerHTML += `${guess}, `;
   numGuess++;
-  remaining.innerHTML = `${11 - numGuess} `;
+  remaining.innerHTML = `${10 - numGuess} `;
 }
 
 function displayMessage(message) {
@@ -166,9 +164,9 @@ function newGame() {
   newGameButton.addEventListener('click', function (e) {
     randomNumber = parseInt(Math.random() * 100 + 1);
     prevGuess = [];
-    numGuess = 1;
+    numGuess = 0;
     guessSlot.innerHTML = '';
-    remaining.innerHTML = `${11 - numGuess} `;
+    remaining.innerHTML = `${10 - numGuess} `;
     userInput.removeAttribute('disabled');
     startOver.removeChild(p);
 
