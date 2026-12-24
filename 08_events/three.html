@@ -15,8 +15,20 @@
         console.log(str, Date.now());
     }
 
-    const intervalId = setInterval(sayDate, 1000, "hi")
+    let intervalId = null
 
-    clearInterval(intervalId)
+    document.getElementById('start').addEventListener('click', () => {
+        if (intervalId === null) {
+            sayDate('hi')
+            intervalId = setInterval(sayDate, 1000, 'hi')
+        }
+    })
+
+    document.getElementById('stop').addEventListener('click', () => {
+        if (intervalId !== null) {
+            clearInterval(intervalId)
+            intervalId = null
+        }
+    })
 </script>
 </html>

@@ -23,21 +23,21 @@ console.log(chai.changeUsername());
 
 // behind the scene
 
-function User(username, email, password){
+function UserLegacy(username, email, password){
     this.username = username;
     this.email = email;
     this.password = password
 }
 
-User.prototype.encryptPassword = function(){
+UserLegacy.prototype.encryptPassword = function(){
     return `${this.password}abc`
 }
-User.prototype.changeUsername = function(){
+UserLegacy.prototype.changeUsername = function(){
     return `${this.username.toUpperCase()}`
 }
 
 
-const tea = new User("tea", "tea@gmail.com", "123")
+const tea = new UserLegacy("tea", "tea@gmail.com", "123")
 
 console.log(tea.encryptPassword());
 console.log(tea.changeUsername());
